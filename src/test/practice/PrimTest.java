@@ -24,6 +24,12 @@ public class PrimTest {
   }
 
   @Test
+  public void largeWeightStillAttachesTheVertex() {
+    int[][] edges = {{0, 1, 1000000}};
+    assertEquals(0, search(undirected(2, edges), 0).get(1));
+  }
+
+  @Test
   public void startHasNoPredecessor() {
     assertFalse(search(exampleGraph(), 0).containsKey(0));
   }
@@ -70,15 +76,15 @@ public class PrimTest {
   }
 
   @Test
-  public void exampleTreeCosts54() {
+  public void exampleTreeCosts63() {
     Graph<Integer> graph = exampleGraph();
-    assertEquals(54.0, totalWeight(graph, search(graph, 0)));
+    assertEquals(63.0, totalWeight(graph, search(graph, 0)));
   }
 
   @Test
   public void anyStartGivesATreeOfTheSameCost() {
     Graph<Integer> graph = exampleGraph();
-    assertEquals(54.0, totalWeight(graph, search(graph, 5)));
+    assertEquals(63.0, totalWeight(graph, search(graph, 5)));
   }
 
   @Test
@@ -124,8 +130,8 @@ public class PrimTest {
   // Builds the chapter's graph: six vertices and seven edges.
   private static Graph<Integer> exampleGraph() {
     int[][] edges = {
-      {0, 1, 50}, {0, 2, 6}, {1, 3, 9}, {1, 4, 12},
-      {2, 3, 16}, {3, 5, 15}, {4, 5, 11}
+      {0, 1, 25}, {0, 2, 6}, {1, 3, 9}, {1, 4, 30},
+      {2, 3, 7}, {3, 5, 35}, {4, 5, 11}
     };
     return undirected(6, edges);
   }

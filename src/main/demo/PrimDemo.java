@@ -17,16 +17,16 @@ public final class PrimDemo {
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
     }
-    addUndirectedEdge(graph, 0, 1, 50);
+    addUndirectedEdge(graph, 0, 1, 25);
     addUndirectedEdge(graph, 0, 2, 6);
     addUndirectedEdge(graph, 1, 3, 9);
-    addUndirectedEdge(graph, 1, 4, 12);
-    addUndirectedEdge(graph, 2, 3, 16);
-    addUndirectedEdge(graph, 3, 5, 15);
+    addUndirectedEdge(graph, 1, 4, 30);
+    addUndirectedEdge(graph, 2, 3, 7);
+    addUndirectedEdge(graph, 3, 5, 35);
     addUndirectedEdge(graph, 4, 5, 11);
-    System.out.println("edges: 0-1 (50), 0-2 (6), 1-3 (9), 1-4 (12), 2-3 (16), 3-5 (15), 4-5 (11)");
+    System.out.println("edges: 0-1 (25), 0-2 (6), 1-3 (9), 1-4 (30), 2-3 (7), 3-5 (35), 4-5 (11)");
 
-    // Expect 1 -> 3, 2 -> 0, 3 -> 2, 4 -> 1, and 5 -> 4, for a total of 54.0.
+    // Expect 1 -> 3, 2 -> 0, 3 -> 2, 4 -> 1, and 5 -> 4, for a total of 63.0.
     Map<Integer, Integer> predecessor = Prim.search(graph, 0);
     double total = 0.0;
     for (int vertex = 1; vertex <= 5; vertex++) {
